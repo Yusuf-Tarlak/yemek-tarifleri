@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alışveriş Listesi</title>
+  <link rel="stylesheet" href="css/stil.css">
+  <script src="js/uygulama.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="img/logo.webp" alt="Yemek Tarifleri logosu" width="64"></a>
+    <h1>Yemek Tarifleri</h1>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <div class="grup">
+        <strong>Çorbalar</strong>
+        <a href="mercimek-corbasi.html">Mercimek Çorbası</a>
+      </div>
+      <div class="grup">
+        <strong>Ana Yemekler</strong>
+        <a href="karniyarik.html">Karnıyarık</a>
+        <a href="kuru-fasulye.html">Kuru Fasulye</a>
+        <a href="pirinc-pilavi.html">Pirinç Pilavı</a>
+      </div>
+      <div class="grup">
+        <strong>Kahvaltılıklar</strong>
+        <a href="menemen.html">Menemen</a>
+      </div>
+      <div class="grup">
+        <strong>Tatlılar</strong>
+        <a href="sutlac.html">Sütlaç</a>
+        <a href="irmik-helvasi.html">İrmik Helvası</a>
+      </div>
+      <a href="alisveris-listesi.html">Alışveriş Listesi</a>
+      <a href="mutfak-olculeri.html">Mutfak Ölçüleri</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="alisveris">
+      <h2>Alışveriş Listesi</h2>
+      <p>Yapacağınız yemeğin malzemelerini listeye ekleyin.</p>
+
+      <form id="malzemeFormu">
+        <p>
+          <label for="malzemeAdi">Malzeme adı</label><br>
+          <input type="text" id="malzemeAdi" name="malzemeAdi" placeholder="Örn. Kırmızı mercimek">
+        </p>
+        <p>
+          <label for="miktar">Miktar</label><br>
+          <input type="text" id="miktar" name="miktar" placeholder="Örn. 1 su bardağı">
+        </p>
+        <button type="submit">Ekle</button>
+      </form>
+
+      <p id="mesaj"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Yemek Tarifleri - Yusuf Tarlak</p>
+  </footer>
+</body>
+</html>
