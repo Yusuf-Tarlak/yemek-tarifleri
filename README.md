@@ -7,3 +7,39 @@ Açmak için klasörü VS Code ile açıp index.html dosyasında Go Live'a bası
 Hazırlayan: Yusuf Tarlak
 
 Haftalık videolar: https://drive.google.com/drive/folders/1gwgDFgum8b6VePqzC1o69I7WenJVbgGT
+
+## Haftalık Çalışmalar
+
+### 1. Hafta: HTML'e giriş
+- Proje konusu olarak yemek tarifi sitesini seçtim.
+- HTML belgesinin temel yapısını öğrendim (`html`, `head`, `body`, `title`).
+- Başlık, paragraf, bağlantı ve resim etiketleriyle ilk sayfaları hazırladım.
+
+### 2. Hafta: Sitenin sayfaları
+- Ana sayfayı (`index.html`) ve 7 tarif sayfasını hazırladım: Mercimek Çorbası, Karnıyarık, Kuru Fasulye, Pirinç Pilavı, Menemen, Sütlaç, İrmik Helvası.
+- Sayfaları `header`, `nav`, `main` ve `section` etiketleriyle bölümlere ayırdım.
+- Menüye bütün sayfaların bağlantılarını ekledim. Logoya tıklayınca ana sayfaya dönülüyor.
+- Ana sayfada tarifleri Çorbalar, Ana Yemekler, Kahvaltılıklar ve Tatlılar başlıkları altında resimli bağlantılarla listeledim.
+- Her tarife yemeğin resmini ve YouTube videosunun bağlantısını ekledim (`target="_blank"` ile yeni sekmede açılıyor).
+- Projeyi GitHub'a yükledim ve README dosyasını yazdım.
+
+### 3. Hafta: CSS, listeler ve tablo
+- `css/stil.css` dosyasını oluşturup bütün sayfalara `link` ile bağladım. Arka plan, yazı tipi ve başlık renklerini verdim.
+- `meta charset="UTF-8"` ekleyip Türkçe karakterleri düzelttim.
+- Malzemeleri sırasız listeye (`ul`), yapılış adımlarını sıralı listeye (`ol`) çevirdim.
+- Bütün sayfalara `footer` ekledim.
+- Tablo (`table`, `tr`, `th`, `td`) kullanarak Mutfak Ölçüleri sayfasını yaptım.
+- Menüyü Flexbox ile yatay hale getirdim ve tarifleri kategorilere ayırdım.
+
+### 4. Hafta: Grid ve telefon görünümü
+- `meta viewport` satırını ekledim.
+- Ana sayfadaki tarifleri resimli kartlara çevirdim ve CSS Grid ile 4 sütun halinde dizdim (`repeat(4, 1fr)`).
+- Resimlerin ekrandan taşmaması için `max-width: 100%` verdim.
+- `@media (max-width: 600px)` medya sorgusuyla telefonda menüyü alt alta, kartları 2 sütun yaptım.
+
+### 5. Hafta: Form ve JavaScript
+- Alışveriş Listesi sayfasını ekledim ve bütün sayfaların menüsüne bağladım.
+- Malzeme adı ve miktar için bir form hazırladım (`form`, `label`, `input`, `button`).
+- `js/uygulama.js` dosyasını `defer` ile sayfaya bağladım.
+- `addEventListener` ile formun gönderilmesini dinledim. `preventDefault` ile sayfanın yenilenmesini engelledim.
+- Boş alanları `trim` ile kontrol ettim. Hata varsa kırmızı, başarılıysa yeşil mesaj gösterdim. Başarılı eklemeden sonra formu `reset` ile temizledim.
