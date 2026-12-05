@@ -43,3 +43,16 @@ Haftalık videolar: https://drive.google.com/drive/folders/1gwgDFgum8b6VePqzC1o6
 - `js/uygulama.js` dosyasını `defer` ile sayfaya bağladım.
 - `addEventListener` ile formun gönderilmesini dinledim. `preventDefault` ile sayfanın yenilenmesini engelledim.
 - Boş alanları `trim` ile kontrol ettim. Hata varsa kırmızı, başarılıysa yeşil mesaj gösterdim. Başarılı eklemeden sonra formu `reset` ile temizledim.
+
+### 6. Hafta: localStorage, düzenleme, silme ve tasarım düzenlemeleri
+- Alışveriş Listesi sayfasına `thead` ve `tbody` kullanarak Malzeme, Miktar ve İşlemler sütunlu bir tablo ekledim.
+- Eklenen malzemeleri `localStorage`'a kaydettim (`JSON.stringify` ve `JSON.parse`). Sayfa yenilense ya da kapatılsa da liste kaybolmuyor.
+- Tablo satırlarını JavaScript ile oluşturdum (`createElement`, `appendChild`).
+- Her satıra Düzenle ve Sil butonları ekledim. Düzenle'ye basınca bilgiler forma geliyor ve Ekle butonu Kaydet'e dönüşüyor. Sil'e basınca malzeme `splice` ile listeden çıkarılıyor.
+- Liste boşken tablo gizleniyor ve "Listeniz boş" yazısı gösteriliyor.
+- CSS'i düzenledim:
+  - Üst kısmı koyu kırmızı yaptım, logoyu `border-radius` ile yuvarlak yaptım.
+  - İçeriği `max-width` ve `margin: auto` ile sayfanın ortasına aldım, bölümleri yuvarlak köşeli beyaz kutulara koydum.
+  - Kart resimlerini `object-fit: cover` ile aynı boya getirdim, kartların üzerine gelince gölge çıkıyor (`:hover`, `box-shadow`).
+  - Butonlara ve form kutularına yuvarlak köşe verdim.
+- Ana sayfaya "Tariflere Göz At" butonu, kartlara kısa açıklama ve en alta Mutfak Yardımcıları bölümü ekledim.

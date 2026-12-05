@@ -51,10 +51,23 @@
           <label for="miktar">Miktar</label><br>
           <input type="text" id="miktar" name="miktar" placeholder="Örn. 1 su bardağı">
         </p>
-        <button type="submit">Ekle</button>
+        <button type="submit" id="ekleButonu">Ekle</button>
       </form>
 
       <p id="mesaj"></p>
+
+      <h3>Listem</h3>
+      <table id="listeTablosu">
+        <thead>
+          <tr>
+            <th>Malzeme</th>
+            <th>Miktar</th>
+            <th>İşlemler</th>
+          </tr>
+        </thead>
+        <tbody id="listeGovdesi"></tbody>
+      </table>
+      <p id="bosListe">Listeniz boş. Yukarıdaki formdan malzeme ekleyin.</p>
     </section>
   </main>
 

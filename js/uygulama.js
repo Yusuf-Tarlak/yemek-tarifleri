@@ -2,6 +2,93 @@ const form = document.getElementById("malzemeFormu");
 const malzemeAdi = document.getElementById("malzemeAdi");
 const miktar = document.getElementById("miktar");
 const mesaj = document.getElementById("mesaj");
+const ekleButonu = document.getElementById("ekleButonu");
+const listeGovdesi = document.getElementById("listeGovdesi");
+const listeTablosu = document.getElementById("listeTablosu");
+const bosListe = document.getElementById("bosListe");
+
+// Kayıtlı liste varsa localStorage'dan al, yoksa boş liste ile başla
+let malzemeler = JSON.parse(localStorage.getItem("malzemeler")) || [];
+
+// -1: yeni malzeme ekleniyor, 0 ve üstü: o sıradaki malzeme düzenleniyor
+let duzenlenenSira = -1;
+
+function listeyiKaydet() {
+  localStorage.setItem("malzemeler", JSON.stringify(malzemeler));
+}
+
+function listeyiGoster() {
+  listeGovdesi.innerHTML = "";
+
+  for (let i = 0; i < malzemeler.length; i++) {
+    const satir = document.createElement("tr");
+
+    const adHucresi = document.createElement("td");
+    adHucresi.textContent = malzemeler[i].ad;
+
+    const miktarHucresi = document.createElement("td");
+    miktarHucresi.textContent = malzemeler[i].miktar;
+
+    const islemHucresi = document.createElement("td");
+
+    const duzenleButonu = document.createElement("button");
+    duzenleButonu.textContent = "Düzenle";
+    duzenleButonu.className = "kucuk-buton";
+    duzenleButonu.addEventListener("click", function () {
+      malzemeyiDuzenle(i);
+    });
+
+    const silButonu = document.createElement("button");
+    silButonu.textContent = "Sil";
+    silButonu.className = "kucuk-buton sil";
+    silButonu.addEventListener("click", function () {
+      malzemeyiSil(i);
+    });
+
+    islemHucresi.appendChild(duzenleButonu);
+    islemHucresi.appendChild(silButonu);
+
+    satir.appendChild(adHucresi);
+    satir.appendChild(miktarHucresi);
+    satir.appendChild(islemHucresi);
+    listeGovdesi.appendChild(satir);
+  }
+
+  // Liste boşsa tabloyu gizle, uyarı yazısını göster
+  if (malzemeler.length === 0) {
+    listeTablosu.style.display = "none";
+    bosListe.style.display = "block";
+  } else {
+    listeTablosu.style.display = "table";
+    bosListe.style.display = "none";
+  }
+}
+
+function formuSifirla() {
+  form.reset();
+  duzenlenenSira = -1;
+  ekleButonu.textContent = "Ekle";
+}
+
+function malzemeyiDuzenle(sira) {
+  malzemeAdi.value = malzemeler[sira].ad;
+  miktar.value = malzemeler[sira].miktar;
+  duzenlenenSira = sira;
+  ekleButonu.textContent = "Kaydet";
+  mesaj.textContent = malzemeler[sira].ad + " düzenleniyor. Değiştirip Kaydet'e basın.";
+  mesaj.className = "bilgi";
+  malzemeAdi.focus();
+}
+
+function malzemeyiSil(sira) {
+  const silinen = malzemeler[sira].ad;
+  malzemeler.splice(sira, 1);
+  listeyiKaydet();
+  listeyiGoster();
+  formuSifirla();
+  mesaj.textContent = silinen + " listeden silindi.";
+  mesaj.className = "basarili";
+}
 
 form.addEventListener("submit", function (olay) {
   olay.preventDefault();
@@ -18,7 +105,24 @@ form.addEventListener("submit", function (olay) {
     return;
   }
 
-  mesaj.textContent = malzemeAdi.value + " (" + miktar.value + ") listeye eklendi.";
+  const malzeme = {
+    ad: malzemeAdi.value.trim(),
+    miktar: miktar.value.trim()
+  };
+
+  if (duzenlenenSira === -1) {
+    malzemeler.push(malzeme);
+    mesaj.textContent = malzeme.ad + " (" + malzeme.miktar + ") listeye eklendi.";
+  } else {
+    malzemeler[duzenlenenSira] = malzeme;
+    mesaj.textContent = malzeme.ad + " (" + malzeme.miktar + ") güncellendi.";
+  }
   mesaj.className = "basarili";
-  form.reset();
+
+  listeyiKaydet();
+  listeyiGoster();
+  formuSifirla();
 });
+
+// Sayfa açılınca kayıtlı listeyi göster
+listeyiGoster();
