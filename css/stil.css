@@ -90,6 +90,19 @@ section {
   background-color: brown;
 }
 
+/* ===== ARAMA ===== */
+#aramaKutusu {
+  padding: 8px;
+  width: 300px;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+#sonucYok {
+  display: none;
+  color: gray;
+}
+
 /* ===== TARİF KARTLARI ===== */
 .kartlar {
   display: grid;
@@ -204,6 +217,10 @@ button:hover {
   color: gray;
 }
 
+#temizleButonu {
+  margin-top: 10px;
+}
+
 /* ===== ALT KISIM ===== */
 footer {
   background-color: darkred;
@@ -229,7 +246,7 @@ footer {
     height: 100px;
   }
 
-  form input {
+  form input, #aramaKutusu {
     width: 100%;
   }
 }

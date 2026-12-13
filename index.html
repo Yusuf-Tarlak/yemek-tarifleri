@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yemek Tarifleri</title>
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/arama.js" defer></script>
 </head>
 <body>
   <header>
@@ -46,55 +47,69 @@
     <section id="tarifler">
       <h2>Tarifler</h2>
 
-      <h3>Çorbalar</h3>
-      <div class="kartlar">
-        <a class="kart" href="mercimek-corbasi.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Mercimek_%C3%A7orbas%C4%B1.jpg/500px-Mercimek_%C3%A7orbas%C4%B1.jpg" alt="Mercimek Çorbası">
-          <strong>Mercimek Çorbası</strong>
-          <p>Kırmızı mercimekle yapılan klasik çorba.</p>
-        </a>
+      <p>
+        <label for="aramaKutusu">Tarif ara:</label>
+        <input type="text" id="aramaKutusu" placeholder="Örn. çorba, pirinç">
+      </p>
+      <p id="sonucYok">Aradığınız tarif bulunamadı.</p>
+
+      <div class="kategori">
+        <h3>Çorbalar</h3>
+        <div class="kartlar">
+          <a class="kart" href="mercimek-corbasi.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Mercimek_%C3%A7orbas%C4%B1.jpg/500px-Mercimek_%C3%A7orbas%C4%B1.jpg" alt="Mercimek Çorbası">
+            <strong>Mercimek Çorbası</strong>
+            <p>Kırmızı mercimekle yapılan klasik çorba.</p>
+          </a>
+        </div>
       </div>
 
-      <h3>Ana Yemekler</h3>
-      <div class="kartlar">
-        <a class="kart" href="karniyarik.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Karn%C4%B1yar%C4%B1k.JPG/500px-Karn%C4%B1yar%C4%B1k.JPG" alt="Karnıyarık">
-          <strong>Karnıyarık</strong>
-          <p>Kıymalı harçla doldurulmuş patlıcan.</p>
-        </a>
-        <a class="kart" href="kuru-fasulye.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kuru_fasulye_%28etsiz%29.jpg/500px-Kuru_fasulye_%28etsiz%29.jpg" alt="Kuru Fasulye">
-          <strong>Kuru Fasulye</strong>
-          <p>Salçalı geleneksel tencere yemeği.</p>
-        </a>
-        <a class="kart" href="pirinc-pilavi.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%C5%9Eehriyeli_pilav.jpg/500px-%C5%9Eehriyeli_pilav.jpg" alt="Pirinç Pilavı">
-          <strong>Pirinç Pilavı</strong>
-          <p>Tane tane tereyağlı pilav.</p>
-        </a>
+      <div class="kategori">
+        <h3>Ana Yemekler</h3>
+        <div class="kartlar">
+          <a class="kart" href="karniyarik.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Karn%C4%B1yar%C4%B1k.JPG/500px-Karn%C4%B1yar%C4%B1k.JPG" alt="Karnıyarık">
+            <strong>Karnıyarık</strong>
+            <p>Kıymalı harçla doldurulmuş patlıcan.</p>
+          </a>
+          <a class="kart" href="kuru-fasulye.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kuru_fasulye_%28etsiz%29.jpg/500px-Kuru_fasulye_%28etsiz%29.jpg" alt="Kuru Fasulye">
+            <strong>Kuru Fasulye</strong>
+            <p>Salçalı geleneksel tencere yemeği.</p>
+          </a>
+          <a class="kart" href="pirinc-pilavi.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%C5%9Eehriyeli_pilav.jpg/500px-%C5%9Eehriyeli_pilav.jpg" alt="Pirinç Pilavı">
+            <strong>Pirinç Pilavı</strong>
+            <p>Tane tane tereyağlı pilav.</p>
+          </a>
+        </div>
       </div>
 
-      <h3>Kahvaltılıklar</h3>
-      <div class="kartlar">
-        <a class="kart" href="menemen.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Menemen_in_pan.jpg/500px-Menemen_in_pan.jpg" alt="Menemen">
-          <strong>Menemen</strong>
-          <p>Domates, biber ve yumurtayla kahvaltı.</p>
-        </a>
+      <div class="kategori">
+        <h3>Kahvaltılıklar</h3>
+        <div class="kartlar">
+          <a class="kart" href="menemen.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Menemen_in_pan.jpg/500px-Menemen_in_pan.jpg" alt="Menemen">
+            <strong>Menemen</strong>
+            <p>Domates, biber ve yumurtayla kahvaltı.</p>
+          </a>
+        </div>
       </div>
 
-      <h3>Tatlılar</h3>
-      <div class="kartlar">
-        <a class="kart" href="sutlac.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Turkish_s%C3%BCtla%C3%A7_-_1.jpg/500px-Turkish_s%C3%BCtla%C3%A7_-_1.jpg" alt="Sütlaç">
-          <strong>Sütlaç</strong>
-          <p>Sütlü ve pirinçli soğuk tatlı.</p>
-        </a>
-        <a class="kart" href="irmik-helvasi.html">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Irmik_helvas%C4%B1.jpg/500px-Irmik_helvas%C4%B1.jpg" alt="İrmik Helvası">
-          <strong>İrmik Helvası</strong>
-          <p>Tereyağında kavrulmuş irmik helvası.</p>
-        </a>
+      <div class="kategori">
+        <h3>Tatlılar</h3>
+        <div class="kartlar">
+          <a class="kart" href="sutlac.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Turkish_s%C3%BCtla%C3%A7_-_1.jpg/500px-Turkish_s%C3%BCtla%C3%A7_-_1.jpg" alt="Sütlaç">
+            <strong>Sütlaç</strong>
+            <p>Sütlü ve pirinçli soğuk tatlı.</p>
+          </a>
+          <a class="kart" href="irmik-helvasi.html">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Irmik_helvas%C4%B1.jpg/500px-Irmik_helvas%C4%B1.jpg" alt="İrmik Helvası">
+            <strong>İrmik Helvası</strong>
+            <p>Tereyağında kavrulmuş irmik helvası.</p>
+          </a>
+        </div>
       </div>
     </section>
 

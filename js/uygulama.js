@@ -6,6 +6,7 @@ const ekleButonu = document.getElementById("ekleButonu");
 const listeGovdesi = document.getElementById("listeGovdesi");
 const listeTablosu = document.getElementById("listeTablosu");
 const bosListe = document.getElementById("bosListe");
+const temizleButonu = document.getElementById("temizleButonu");
 
 // Kayıtlı liste varsa localStorage'dan al, yoksa boş liste ile başla
 let malzemeler = JSON.parse(localStorage.getItem("malzemeler")) || [];
@@ -54,12 +55,14 @@ function listeyiGoster() {
     listeGovdesi.appendChild(satir);
   }
 
-  // Liste boşsa tabloyu gizle, uyarı yazısını göster
+  // Liste boşsa tabloyu ve temizle butonunu gizle, uyarı yazısını göster
   if (malzemeler.length === 0) {
     listeTablosu.style.display = "none";
+    temizleButonu.style.display = "none";
     bosListe.style.display = "block";
   } else {
     listeTablosu.style.display = "table";
+    temizleButonu.style.display = "inline-block";
     bosListe.style.display = "none";
   }
 }
@@ -89,6 +92,18 @@ function malzemeyiSil(sira) {
   mesaj.textContent = silinen + " listeden silindi.";
   mesaj.className = "basarili";
 }
+
+temizleButonu.addEventListener("click", function () {
+  // confirm: Tamam'a basılırsa true, İptal'e basılırsa false döner
+  if (confirm("Bütün liste silinsin mi?")) {
+    malzemeler = [];
+    listeyiKaydet();
+    listeyiGoster();
+    formuSifirla();
+    mesaj.textContent = "Liste temizlendi.";
+    mesaj.className = "basarili";
+  }
+});
 
 form.addEventListener("submit", function (olay) {
   olay.preventDefault();

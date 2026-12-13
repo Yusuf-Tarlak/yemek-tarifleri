@@ -56,3 +56,10 @@ Haftalık videolar: https://drive.google.com/drive/folders/1gwgDFgum8b6VePqzC1o6
   - Kart resimlerini `object-fit: cover` ile aynı boya getirdim, kartların üzerine gelince gölge çıkıyor (`:hover`, `box-shadow`).
   - Butonlara ve form kutularına yuvarlak köşe verdim.
 - Ana sayfaya "Tariflere Göz At" butonu, kartlara kısa açıklama ve en alta Mutfak Yardımcıları bölümü ekledim.
+
+### 7. Hafta: Tarif arama ve listeyi temizleme
+- Ana sayfaya tarif arama kutusu ekledim. Arama kodunu ayrı bir dosyaya (`js/arama.js`) yazdım.
+- Kutuya yazı yazıldıkça (`input` olayı) kartlar süzülüyor. Kartın yazısında aranan kelime varsa (`includes`) kart görünüyor, yoksa `style.display = "none"` ile gizleniyor.
+- Türkçe harflerin (İ, I) doğru küçülmesi için `toLocaleLowerCase("tr")` kullandım. Böylece büyük ya da küçük harfle aramak fark etmiyor.
+- Her kategoriyi bir `div` içine aldım. Kategoride hiç tarif kalmazsa başlığıyla birlikte gizleniyor. Hiç sonuç yoksa "Aradığınız tarif bulunamadı" yazısı çıkıyor.
+- Alışveriş Listesi'ne "Listeyi Temizle" butonu ekledim. `confirm` ile onay alındıktan sonra bütün liste siliniyor. Liste boşken bu buton gizleniyor.
